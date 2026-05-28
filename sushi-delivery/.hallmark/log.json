@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-05-27",
+    "macrostructure": "Marquee Hero",
+    "theme": "custom",
+    "theme_axes": "dark / serif-mincho / warm-red",
+    "vibe": "cinematic Tokyo midnight sushi bar",
+    "nav": "N5",
+    "footer": "Ft5",
+    "enrichment": "Spline 3D + Tier-A CSS art (plate glyphs, cinematic fallback)",
+    "brief": "Kage — premium cinematic sushi delivery (Next.js 16 + Supabase + Spline)"
+  }
+]

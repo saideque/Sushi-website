@@ -1,0 +1,6 @@
+{
+  "name": "hallmark design website",
+  "dependencies": {
+    "@splinetool/react-spline": "^4.1.0"
+  }
+}

@@ -1,0 +1,345 @@
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
+ * Hallmark · genre: atmospheric · macrostructure: Marquee Hero · theme: custom
+ * vibe: "cinematic Tokyo midnight sushi bar"
+ * paper: oklch(12% 0.012 250) · accent: oklch(64% 0.24 25) · display: Zen Old Mincho + Inter
+ * axes: paper=dark · display=serif-mincho · accent=warm-red
+ * nav: N5 floating pill · footer: Ft5 statement · enrichment: Spline 3D + Tier-A CSS art
+ */
+
+@import "tailwindcss";
+
+/* ─── Token system ──────────────────────────────────────────────────── */
+
+:root {
+  /* Paper bands — dark, cool-ink tinted */
+  --color-paper:    oklch(11% 0.012 250);
+  --color-paper-2:  oklch(15% 0.014 250);
+  --color-paper-3:  oklch(20% 0.018 250);
+  --color-paper-4:  oklch(26% 0.020 250);
+
+  /* Ink (foreground) — warm bone */
+  --color-ink:        oklch(96% 0.005 80);
+  --color-ink-muted:  oklch(72% 0.008 80);
+  --color-ink-faint:  oklch(54% 0.010 80);
+
+  /* Accent — neon sake red */
+  --color-accent:       oklch(64% 0.24 25);
+  --color-accent-hot:   oklch(72% 0.28 22);
+  --color-accent-deep:  oklch(48% 0.22 28);
+  --color-accent-soft:  oklch(64% 0.24 25 / 0.16);
+
+  /* Secondary — cyber cyan, used sparingly */
+  --color-cyber:        oklch(82% 0.10 200);
+  --color-cyber-soft:   oklch(82% 0.10 200 / 0.18);
+
+  /* Rule / borders */
+  --color-rule:        oklch(28% 0.018 250);
+  --color-rule-strong: oklch(38% 0.022 250);
+
+  /* Status */
+  --color-success: oklch(72% 0.16 145);
+  --color-warn:    oklch(82% 0.16 80);
+  --color-danger:  oklch(64% 0.24 25);
+
+  /* Focus ring */
+  --color-focus: oklch(80% 0.16 200);
+
+  /* Glass surfaces (used by nav pill, drawers, product hover) */
+  --glass-paper:  oklch(15% 0.014 250 / 0.62);
+  --glass-paper-2: oklch(20% 0.018 250 / 0.74);
+  --glass-blur: 18px;
+  --glass-saturate: 140%;
+
+  /* Typography */
+  --font-display: "Zen Old Mincho", "Noto Serif JP", "Times New Roman", serif;
+  --font-body: var(--font-inter), "Inter", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", "Geist Mono", ui-monospace, monospace;
+  --font-jp:   "Zen Old Mincho", "Noto Serif JP", serif;
+
+  /* Type scale — fluid */
+  --text-xs:    clamp(0.75rem, 0.72rem + 0.10vw, 0.8125rem);
+  --text-sm:    clamp(0.875rem, 0.85rem + 0.10vw, 0.9375rem);
+  --text-base:  clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --text-lg:    clamp(1.125rem, 1.08rem + 0.20vw, 1.25rem);
+  --text-xl:    clamp(1.25rem, 1.18rem + 0.30vw, 1.5rem);
+  --text-2xl:   clamp(1.5rem, 1.38rem + 0.50vw, 1.875rem);
+  --text-3xl:   clamp(1.875rem, 1.68rem + 0.85vw, 2.5rem);
+  --text-4xl:   clamp(2.25rem, 1.95rem + 1.40vw, 3.25rem);
+  --text-5xl:   clamp(3rem, 2.4rem + 2.40vw, 4.5rem);
+  --text-display-s: clamp(2.75rem, 2.1rem + 2.8vw, 4.5rem);
+  --text-display:   clamp(3.5rem, 2.4rem + 4.6vw, 6.5rem);
+  --text-display-xl: clamp(4rem, 2.4rem + 6.4vw, 8rem);
+
+  /* Line-heights */
+  --leading-tight: 0.96;
+  --leading-snug:  1.08;
+  --leading-body:  1.55;
+  --leading-loose: 1.7;
+
+  /* Tracking */
+  --tracking-display: -0.035em;
+  --tracking-tight:   -0.015em;
+  --tracking-mono:    0.04em;
+
+  /* Spacing — 4 pt scale, named */
+  --space-3xs: 0.125rem;   /* 2 */
+  --space-2xs: 0.25rem;    /* 4 */
+  --space-xs:  0.5rem;     /* 8 */
+  --space-sm:  0.75rem;    /* 12 */
+  --space-md:  1rem;       /* 16 */
+  --space-lg:  1.5rem;     /* 24 */
+  --space-xl:  2.5rem;     /* 40 */
+  --space-2xl: 4rem;       /* 64 */
+  --space-3xl: 6rem;       /* 96 */
+  --space-4xl: 9rem;       /* 144 */
+
+  /* Page gutter & content widths */
+  --page-gutter: clamp(1rem, 1rem + 2vw, 2.5rem);
+  --content-w:   72rem;
+  --measure:     65ch;
+
+  /* Radius */
+  --radius-xs:  0.25rem;
+  --radius-sm:  0.5rem;
+  --radius-md:  0.875rem;
+  --radius-lg:  1.25rem;
+  --radius-xl:  2rem;
+  --radius-full: 999px;
+
+  /* Rule weights */
+  --rule-hair:    1px;
+  --rule-strong:  2px;
+
+  /* Motion — three named easings, three named durations */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 620ms;
+
+  /* Shadows — atmospheric glow + lift */
+  --shadow-sink:   0 1px 0 0 oklch(0% 0 0 / 0.4) inset;
+  --shadow-lift:   0 10px 30px -16px oklch(0% 0 0 / 0.65), 0 2px 8px -4px oklch(0% 0 0 / 0.4);
+  --shadow-glow:   0 0 0 1px oklch(64% 0.24 25 / 0.35), 0 12px 40px -8px oklch(64% 0.24 25 / 0.35);
+  --shadow-glow-soft: 0 0 60px -12px oklch(64% 0.24 25 / 0.45);
+}
+
+/* ─── Tailwind v4 token bridge ──────────────────────────────────────── */
+
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-paper-4: var(--color-paper-4);
+
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+
+  --color-accent: var(--color-accent);
+  --color-accent-hot: var(--color-accent-hot);
+  --color-accent-deep: var(--color-accent-deep);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --color-cyber: var(--color-cyber);
+  --color-rule: var(--color-rule);
+  --color-rule-strong: var(--color-rule-strong);
+
+  --font-display: var(--font-display);
+  --font-sans:    var(--font-body);
+  --font-body:    var(--font-body);
+  --font-mono:    var(--font-mono);
+}
+
+/* ─── Base resets ───────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* Critical: clip (not hidden) so sticky/position behaviours still work — Hallmark gate 62 */
+  overflow-x: clip;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-tight);
+  min-height: 100dvh;
+  background:
+    /* Two atmospheric radial blooms — fixed, no animation (per atmospheric genre) */
+    radial-gradient(60% 50% at 88% 8%, oklch(64% 0.24 25 / 0.20), transparent 70%) fixed,
+    radial-gradient(50% 50% at 8% 92%, oklch(64% 0.24 25 / 0.10), transparent 65%) fixed,
+    var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Film-grain overlay — applied via ::before on body for cinematic feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image:
+    repeating-radial-gradient(circle at 25% 35%, oklch(96% 0.005 80 / 0.45) 0 1px, transparent 1px 3px),
+    repeating-radial-gradient(circle at 75% 65%, oklch(96% 0.005 80 / 0.35) 0 1px, transparent 1px 4px);
+  background-size: 5px 5px, 7px 7px;
+}
+
+/* Scanline overlay — extremely subtle, only on viewport-large surfaces */
+.scanlines {
+  position: relative;
+  isolation: isolate;
+}
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    oklch(96% 0.005 80 / 0.4) 2px 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* ─── Typography defaults ───────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  margin: 0;
+  color: var(--color-ink);
+  /* Hallmark gate 63: long-word safety on display headings */
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-4xl); }
+h3 { font-size: var(--text-2xl); letter-spacing: var(--tracking-tight); }
+h4 { font-size: var(--text-xl); letter-spacing: var(--tracking-tight); }
+h5 { font-size: var(--text-lg); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+h6 { font-size: var(--text-base); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+
+p { margin: 0; max-width: var(--measure); }
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Scrollbar (webkit) — slim, accent-tinted */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-paper-3);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-paper-4); }
+
+/* ─── Utility primitives ────────────────────────────────────────────── */
+
+.container {
+  width: 100%;
+  max-width: var(--content-w);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+.kanji {
+  font-family: var(--font-jp);
+  color: var(--color-accent);
+}
+
+.glass {
+  background: var(--glass-paper);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid oklch(96% 0.005 80 / 0.06);
+}
+
+.glass-strong {
+  background: var(--glass-paper-2);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid oklch(96% 0.005 80 / 0.08);
+}
+
+.hairline { border-top: 1px solid var(--color-rule); }
+
+/* ─── Reduced motion ────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Strip the bloom on reduce — keep contrast/clarity */
+  body { background: var(--color-paper); }
+  body::before { display: none; }
+}
+
+/* ─── Print ─────────────────────────────────────────────────────────── */
+
+@media print {
+  body { background: #fff; color: #000; }
+  body::before { display: none; }
+}
